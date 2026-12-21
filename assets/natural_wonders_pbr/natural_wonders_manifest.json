@@ -1,0 +1,164 @@
+{
+  "schema_version": "1.0.0",
+  "project": "DALAT_3D_SIMULATION",
+  "slot": 16,
+  "display_slot_name": "ĐÀ LẠT - 15",
+  "lane": "ROCK_CLIFFS_WATERFALLS_PBR_MATERIALS",
+  "updated_at_utc": "2026-11-23T17:28:58.863776+00:00",
+  "completed_waves": [
+    1,
+    2
+  ],
+  "khr_materials_transmission_used": false,
+  "models": [
+    {
+      "id": "cliff_thac_datanla_alpine_coaster",
+      "name_vi": "Ghềnh Đá Bazan 7 Tầng Thác Datanla & Hệ Thống Máng Trượt Alpine Coaster",
+      "path": "02_ASSETS_3D/natural_wonders_pbr/cliff_thac_datanla_alpine_coaster.glb",
+      "tile_ids": [
+        "T_E00_S02"
+      ],
+      "ring": 1,
+      "coordinate_space": "world_gltf_y_up",
+      "water_alignment_ref": "02_ASSETS_3D/water_bodies/water_thac_datanla.glb",
+      "upstream_elev_msl_m": 1345.0,
+      "main_plunge_pool_elev_msl_m": 1315.0,
+      "main_plunge_pool_y_gltf_m": -162.85,
+      "downstream_elev_msl_m": 1288.0,
+      "alpine_coaster_station_elev_msl_m": 1358.5,
+      "alpine_coaster_track_length_m": 1182.7,
+      "alpine_coaster_sleds_count": 8,
+      "centroid_local_m": [
+        509.031,
+        -4178.72
+      ],
+      "centroid_wgs84": {
+        "lat": 11.9028809,
+        "lon": 108.4499328
+      },
+      "bbox_gltf_m": {
+        "min": [
+          290.96,
+          -157.408,
+          3920.989
+        ],
+        "max": [
+          660.589,
+          -54.54,
+          4325.155
+        ]
+      },
+      "size_bytes": 1679660,
+      "sha256": "be90302e7d7f22420c9f2bf2fa755c82df869700d1ccecb081b5e346cfd07a76",
+      "nodes": 11,
+      "materials": 11,
+      "embedded_textures": 6,
+      "triangles": 29172,
+      "has_forbidden_transmission": false
+    },
+    {
+      "id": "cliff_thac_prenn_curtain_grotto",
+      "name_vi": "Vách Đá Bazan Vòng Cung Hàm Ếch Thác Prenn, Hành Lang Sau Màn Thác & Cầu Gỗ Vòm",
+      "path": "02_ASSETS_3D/natural_wonders_pbr/cliff_thac_prenn_curtain_grotto.glb",
+      "tile_ids": [
+        "T_E01_S03"
+      ],
+      "ring": 2,
+      "coordinate_space": "world_gltf_y_up",
+      "water_alignment_ref": "02_ASSETS_3D/water_bodies/water_thac_prenn.glb",
+      "upstream_elev_msl_m": 1265.0,
+      "main_plunge_pool_elev_msl_m": 1235.0,
+      "main_plunge_pool_y_gltf_m": -242.85,
+      "behind_waterfall_grotto_walk_y_gltf_m": -235.65,
+      "downstream_elev_msl_m": 1222.0,
+      "horseshoe_cliff_span_m": 98.0,
+      "centroid_local_m": [
+        1306.298,
+        -6904.842
+      ],
+      "centroid_wgs84": {
+        "lat": 11.8783917,
+        "lon": 108.4572532
+      },
+      "bbox_gltf_m": {
+        "min": [
+          1133.746,
+          -341.005,
+          6676.078
+        ],
+        "max": [
+          1481.356,
+          -216.53,
+          7099.497
+        ]
+      },
+      "size_bytes": 1182232,
+      "sha256": "7f85ebbd199384d996ac73030b9a407034d58a16d3ba3c43fa1f783893d34978",
+      "nodes": 10,
+      "materials": 10,
+      "embedded_textures": 6,
+      "triangles": 18072,
+      "has_forbidden_transmission": false
+    },
+    {
+      "id": "cliff_thac_cam_ly_heritage_gorge",
+      "name_vi": "Quần Thể Ghềnh Đá Granite, Cầu Vòm Pháp & Màn Thác Cam Ly Đa Tầng",
+      "path": "02_ASSETS_3D/natural_wonders_pbr/cliff_thac_cam_ly_heritage_gorge.glb",
+      "tile_ids": [
+        "T_W02_N00"
+      ],
+      "ring": 1,
+      "coordinate_space": "world_gltf_y_up",
+      "water_alignment_ref": "02_ASSETS_3D/water_bodies/water_thac_cam_ly_phuong_5.glb",
+      "bbox_gltf_m": {
+        "min": [
+          -3270.083,
+          -14.331,
+          -948.1
+        ],
+        "max": [
+          -3184.306,
+          25.88,
+          -874.638
+        ]
+      },
+      "size_bytes": 1013464,
+      "sha256": "f45b41759123757303e26798915bb8fd1e10f8d0b78b568e01c968f0826e9e98",
+      "triangles": 15826,
+      "has_forbidden_transmission": false,
+      "nodes": 7,
+      "materials": 7,
+      "embedded_textures": 2
+    },
+    {
+      "id": "cliff_thac_voi_lieng_rowoa_canyon",
+      "name_vi": "Đại Vách Đá Bazan Thác Voi Liêng Rơwoa, Hang Dơi & Tảng Đá Lưng Voi",
+      "path": "02_ASSETS_3D/natural_wonders_pbr/cliff_thac_voi_lieng_rowoa_canyon.glb",
+      "tile_ids": [
+        "T_W06_S06"
+      ],
+      "ring": 2,
+      "coordinate_space": "world_gltf_y_up",
+      "water_alignment_ref": "02_ASSETS_3D/water_bodies/water_thac_voi_lam_ha.glb",
+      "bbox_gltf_m": {
+        "min": [
+          -12196.7,
+          -587.997,
+          12833.048
+        ],
+        "max": [
+          -12099.201,
+          -531.955,
+          12932.46
+        ]
+      },
+      "size_bytes": 828436,
+      "sha256": "f7f8d4a6f4dc7629056fe1560c37fbae21b2404ac32737f173f5a74f40bc3d82",
+      "triangles": 13484,
+      "has_forbidden_transmission": false,
+      "nodes": 6,
+      "materials": 6,
+      "embedded_textures": 2
+    }
+  ]
+}

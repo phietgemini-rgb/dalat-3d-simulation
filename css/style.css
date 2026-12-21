@@ -1,0 +1,2707 @@
+/* ============================================================================
+ * style.css — Giao diện Glassmorphism Tiếng Việt cho DALAT_3D_SIMULATION (Wave 3)
+ * ============================================================================ */
+
+:root {
+  --glass-bg: rgba(12, 22, 34, 0.76);
+  --glass-bg-hover: rgba(20, 36, 54, 0.88);
+  --glass-border: rgba(186, 220, 238, 0.24);
+  --text-primary: #eef6fb;
+  --text-secondary: #a8c0d4;
+  --accent-pine: #34d399;
+  --accent-amber: #fbbf24;
+  --accent-blossom: #f472b6;
+  --accent-sky: #38bdf8;
+  --radius-lg: 16px;
+  --radius-md: 10px;
+  --shadow-soft: 0 12px 36px rgba(4, 10, 18, 0.45);
+  --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Roboto", sans-serif;
+  --font-mono: "Cascadia Code", "Consolas", "SFMono-Regular", monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 100vw;
+  height: 100%;
+  overflow: hidden;
+  background: #0b162c;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid rgba(56, 189, 248, 0.88);
+  outline-offset: 2px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.ui-svg-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#viewport-container {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  cursor: grab;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#viewport-container canvas {
+  display: block;
+  touch-action: none;
+}
+
+#viewport-container.is-dragging {
+  cursor: grabbing;
+}
+
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+}
+
+body.is-interacting .glass-panel,
+body.is-interacting .quick-pill-btn,
+body.is-interacting .toggle-panel-btn,
+body.is-interacting .touch-joy-base,
+body.is-interacting .touch-action-btn,
+body.is-interacting .su-shortcuts-backdrop,
+body.is-interacting .atlas-modal-backdrop {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Header thương hiệu góc trên trái */
+.hud-brand {
+  position: fixed;
+  top: 14px;
+  left: 16px;
+  padding: 7px 11px;
+  z-index: 20;
+  max-width: min(500px, calc(100vw - 32px));
+  contain: layout style paint;
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.brand-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #6ee7b7, #10b981);
+  box-shadow: 0 0 12px rgba(52, 211, 153, 0.8);
+  flex-shrink: 0;
+}
+
+.hud-brand h1 {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.055em;
+  line-height: 1.25;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.brand-title-short {
+  display: none;
+}
+
+.brand-sub {
+  display: none;
+}
+
+.status-chips {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 5px;
+  margin-top: 6px;
+}
+
+.chip {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.chip-amber {
+  background: rgba(251, 191, 36, 0.16);
+  border-color: rgba(251, 191, 36, 0.45);
+  color: #fde68a;
+}
+
+.chip-emerald {
+  background: rgba(52, 211, 153, 0.16);
+  border-color: rgba(52, 211, 153, 0.45);
+  color: #a7f3d0;
+}
+
+.chip-neutral {
+  background: rgba(148, 163, 184, 0.16);
+  border-color: rgba(148, 163, 184, 0.35);
+  color: #e2e8f0;
+  font-family: var(--font-mono);
+}
+
+.chip-sky {
+  background: rgba(56, 189, 248, 0.16);
+  border-color: rgba(56, 189, 248, 0.45);
+  color: #bae6fd;
+  font-family: var(--font-mono);
+}
+
+/* Banner Tour Bay Tự Động ở chính giữa phía trên */
+.tour-banner {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 26;
+  width: min(500px, calc(100vw - 440px));
+  padding: 11px 16px;
+  border-color: rgba(251, 191, 36, 0.55);
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.tour-banner-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #fef3c7;
+}
+
+.tour-live-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #fbbf24;
+  box-shadow: 0 0 10px #fbbf24;
+}
+
+.tour-mini-btn {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 3px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #fef3c7;
+  background: rgba(251, 191, 36, 0.18);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.tour-caption {
+  margin: 5px 0 8px;
+  font-size: 11.5px;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+.tour-progress-track {
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.tour-progress-fill {
+  width: 12.5%;
+  height: 100%;
+  background: linear-gradient(90deg, #fbbf24, #34d399);
+  transition: width 0.35s ease;
+}
+
+/* Thanh thao tác nhanh Sương mù / Chất lượng Render / Bảng điều khiển góc trên phải */
+.top-quick-bar {
+  position: fixed;
+  top: 14px;
+  right: 16px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.mobile-dock-label {
+  display: none;
+}
+
+.mobile-only-section {
+  display: none;
+}
+
+.quick-pill-btn,
+.toggle-panel-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: var(--glass-bg);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 8px 24px rgba(4, 10, 18, 0.35);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+}
+
+.quick-pill-btn:hover,
+.toggle-panel-btn:hover {
+  background: var(--glass-bg-hover);
+  border-color: rgba(186, 220, 238, 0.42);
+  transform: translateY(-1px);
+}
+
+.quick-pill-btn.is-active {
+  background: rgba(14, 42, 62, 0.88);
+  border-color: rgba(56, 189, 248, 0.68);
+  color: #e0f2fe;
+}
+
+.quick-pill-btn.is-off {
+  background: rgba(30, 41, 59, 0.82);
+  border-color: rgba(251, 191, 36, 0.48);
+  color: #fde68a;
+}
+
+.pill-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: #38bdf8;
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.85);
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.quick-pill-btn.is-off .pill-dot {
+  background: #fbbf24;
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.75);
+}
+
+/* Bảng điều khiển bên phải */
+.control-panel {
+  position: fixed;
+  top: 58px;
+  right: 16px;
+  bottom: 70px;
+  width: 336px;
+  padding: 14px;
+  z-index: 20;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  contain: layout style;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.control-panel.collapsed {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(24px);
+}
+
+.control-panel,
+.atlas-search-results,
+.camera-list,
+.landmark-popup,
+.su-table-wrap {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(186, 220, 238, 0.28) transparent;
+}
+
+.control-panel::-webkit-scrollbar,
+.atlas-search-results::-webkit-scrollbar,
+.camera-list::-webkit-scrollbar,
+.landmark-popup::-webkit-scrollbar,
+.su-table-wrap::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.control-panel::-webkit-scrollbar-track,
+.atlas-search-results::-webkit-scrollbar-track,
+.camera-list::-webkit-scrollbar-track,
+.landmark-popup::-webkit-scrollbar-track,
+.su-table-wrap::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.control-panel::-webkit-scrollbar-thumb,
+.atlas-search-results::-webkit-scrollbar-thumb,
+.camera-list::-webkit-scrollbar-thumb,
+.landmark-popup::-webkit-scrollbar-thumb,
+.su-table-wrap::-webkit-scrollbar-thumb {
+  background: rgba(186, 220, 238, 0.28);
+  border-radius: 999px;
+}
+
+.control-panel::-webkit-scrollbar-thumb:hover,
+.atlas-search-results::-webkit-scrollbar-thumb:hover,
+.camera-list::-webkit-scrollbar-thumb:hover,
+.landmark-popup::-webkit-scrollbar-thumb:hover,
+.su-table-wrap::-webkit-scrollbar-thumb:hover {
+  background: rgba(186, 220, 238, 0.48);
+}
+
+.panel-section {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.panel-section.mobile-only-section {
+  display: none;
+}
+
+.section-title {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+}
+
+/* Nút Tour Bay Tự Động */
+.tour-controls-row {
+  display: flex;
+  gap: 6px;
+}
+
+.tour-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #1e1405;
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.32);
+  transition: filter 0.15s ease, transform 0.1s ease;
+}
+
+.tour-btn:hover {
+  filter: brightness(1.08);
+}
+
+.tour-btn.is-running {
+  background: linear-gradient(135deg, #38bdf8, #0284c7);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(56, 189, 248, 0.35);
+}
+
+.tour-stop-btn {
+  width: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fecaca;
+  background: rgba(239, 68, 68, 0.22);
+  border: 1px solid rgba(239, 68, 68, 0.55);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+/* Khí hậu */
+.preset-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.preset-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.16s ease;
+}
+
+.preset-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.preset-btn.active {
+  background: rgba(56, 189, 248, 0.22);
+  border-color: rgba(56, 189, 248, 0.72);
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.22);
+}
+
+.solar-orbit-card {
+  margin-top: 8px;
+  padding: 7px 9px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sky-picker-wrap {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sky-picker-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.sky-picker-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(226, 232, 240, 0.85);
+}
+
+.sky-chip-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+}
+
+.sky-chip {
+  padding: 5px 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: rgba(226, 232, 240, 0.88);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 7px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.15s ease;
+}
+
+.sky-chip:hover {
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.sky-chip.active {
+  background: rgba(16, 185, 129, 0.24);
+  border-color: rgba(52, 211, 153, 0.75);
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.22);
+}
+
+/* Công tắc lớp 3D */
+.layer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.layer-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  font-size: 12.5px;
+  transition: background 0.15s ease;
+}
+
+.layer-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.layer-item input[type="checkbox"] {
+  accent-color: var(--accent-pine);
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+}
+
+.layer-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.swatch-terrain { background: #6ea157; }
+.swatch-water { background: #2b8fa0; }
+.swatch-vegetation { background: #2d7a47; }
+.swatch-landmarks { background: #fbbf24; }
+.swatch-roads { background: #94a3b8; }
+.swatch-buildings { background: #e07a5f; }
+.swatch-grid { background: #38bdf8; }
+
+.layer-label {
+  flex: 1;
+  color: var(--text-primary);
+}
+
+.layer-count {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-secondary);
+  background: rgba(15, 23, 42, 0.55);
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+/* Menu bay camera tới địa danh */
+.camera-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.camera-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.16s ease;
+}
+
+.camera-btn:hover {
+  background: rgba(52, 211, 153, 0.16);
+  border-color: rgba(52, 211, 153, 0.5);
+}
+
+.camera-btn.active {
+  background: rgba(52, 211, 153, 0.22);
+  border-color: rgba(52, 211, 153, 0.72);
+  color: #ffffff;
+}
+
+.camera-tile-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-secondary);
+  opacity: 0.9;
+}
+
+/* Hành động cuối bảng */
+.panel-footer-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #072018;
+  background: linear-gradient(135deg, #34d399, #10b981);
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: filter 0.15s ease;
+}
+
+.action-btn:hover {
+  filter: brightness(1.08);
+}
+
+.action-btn-secondary {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.panel-tech-meta {
+  margin: 4px 0 0;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  text-align: center;
+  opacity: 0.78;
+}
+
+/* ============================================================================
+ * BẢN ĐỒ RADAR MINIMAP (GÓC DƯỚI BÊN TRÁI)
+ * ============================================================================ */
+
+.minimap-panel {
+  position: fixed;
+  left: 16px;
+  bottom: 68px;
+  width: 210px;
+  padding: 9px 10px;
+  z-index: 22;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  contain: layout style paint;
+  transition: opacity 0.24s ease, transform 0.24s ease, border-radius 0.2s ease, padding 0.2s ease;
+}
+
+.minimap-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.minimap-header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.minimap-title {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-sky);
+  white-space: nowrap;
+}
+
+.minimap-ring-tabs {
+  display: flex;
+  gap: 3px;
+}
+
+.minimap-collapse-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.minimap-collapse-btn:hover {
+  color: #ffffff;
+  background: rgba(56, 189, 248, 0.22);
+  border-color: rgba(56, 189, 248, 0.55);
+}
+
+.minimap-collapse-btn svg {
+  transition: transform 0.2s ease;
+}
+
+.minimap-panel.is-collapsed {
+  width: auto;
+  padding: 6px 10px;
+  border-radius: 999px;
+  gap: 0;
+  cursor: pointer;
+}
+
+.minimap-panel.is-collapsed .minimap-ring-tabs,
+.minimap-panel.is-collapsed #minimap-canvas,
+.minimap-panel.is-collapsed .minimap-legend,
+.minimap-panel.is-collapsed .minimap-stat {
+  display: none;
+}
+
+.minimap-panel.is-collapsed .minimap-collapse-btn svg {
+  transform: rotate(180deg);
+}
+
+.ring-tab {
+  padding: 2px 6px;
+  font-size: 10px;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.ring-tab.active {
+  color: #ffffff;
+  background: rgba(56, 189, 248, 0.25);
+  border-color: rgba(56, 189, 248, 0.75);
+}
+
+#minimap-canvas {
+  width: 188px;
+  height: 188px;
+  border-radius: 10px;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  cursor: pointer;
+  display: block;
+}
+
+.minimap-legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--text-secondary);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.legend-item i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+.dot-built { background: #10b981; }
+.dot-lod { background: #38bdf8; }
+.dot-cam { background: #f43f5e; border-radius: 50% !important; }
+
+.minimap-stat {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: #a7f3d0;
+  text-align: center;
+  background: rgba(15, 23, 42, 0.55);
+  padding: 3px 6px;
+  border-radius: 6px;
+}
+
+/* ============================================================================
+ * POPUP THÔNG TIN KIẾN TRÚC CÔNG TRÌNH NỔI BẬT
+ * ============================================================================ */
+
+.landmark-popup {
+  position: fixed;
+  left: 240px;
+  bottom: 68px;
+  width: 368px;
+  padding: 14px 16px;
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-color: rgba(52, 211, 153, 0.45);
+  transition: left 0.22s ease, bottom 0.22s ease;
+}
+
+body.minimap-collapsed .landmark-popup {
+  left: 16px;
+  bottom: 112px;
+}
+
+.popup-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.popup-header h3 {
+  margin: 6px 0 2px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.popup-sub {
+  margin: 0;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.popup-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--text-primary);
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.popup-close-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(186, 220, 238, 0.36);
+}
+
+.popup-meta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.meta-box {
+  background: rgba(15, 23, 42, 0.52);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.meta-label {
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+}
+
+.meta-val {
+  font-size: 11px;
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+.popup-desc {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.48;
+  color: #dbeafe;
+}
+
+.popup-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Thanh GPS pill gọn dưới đáy & Popover hướng dẫn phím tắt */
+.hud-bottom {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 14px;
+  width: fit-content;
+  max-width: calc(100vw - 32px);
+  padding: 6px 12px;
+  border-radius: 999px;
+  z-index: 20;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 10px;
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.gps-readout {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.gps-cell {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.gps-key {
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+}
+
+.gps-val {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.gps-tile-highlight {
+  color: var(--accent-pine);
+}
+
+.quick-help-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: #bae6fd;
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+}
+
+.quick-help-btn:hover,
+.quick-help-btn.is-active {
+  color: #062536;
+  background: var(--accent-sky);
+  border-color: #bae6fd;
+}
+
+.quick-help-popover {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 58px;
+  width: min(460px, calc(100vw - 32px));
+  padding: 12px 14px;
+  z-index: 35;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-color: rgba(56, 189, 248, 0.42);
+  animation: atlasModalPop 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.quick-help-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+  color: #ffffff;
+}
+
+.controls-hint-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.controls-hint-list strong {
+  color: var(--text-primary);
+}
+
+/* ============================================================================
+ * HIỆU ỨNG RENDER REALTIME & ĐIỀU KHIỂN SƯƠNG MÙ ĐÀ LẠT
+ * ============================================================================ */
+
+.quality-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  background: rgba(8, 15, 28, 0.55);
+  padding: 4px;
+  border-radius: 11px;
+  border: 1px solid rgba(186, 220, 238, 0.14);
+}
+
+.quality-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 7px 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: center;
+  white-space: nowrap;
+  transition: all 0.16s ease;
+}
+
+.quality-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.quality-btn.active {
+  color: #062219;
+  background: linear-gradient(135deg, #6ee7b7, #34d399);
+  box-shadow: 0 3px 12px rgba(52, 211, 153, 0.32);
+}
+
+.quality-desc {
+  margin: 0;
+  font-size: 10.5px;
+  color: #bae6fd;
+  background: rgba(15, 28, 46, 0.52);
+  border: 1px solid rgba(56, 189, 248, 0.18);
+  border-radius: 7px;
+  padding: 5px 8px;
+  line-height: 1.35;
+}
+
+.realtime-switches {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.fx-toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  font-size: 12px;
+  transition: background 0.15s ease;
+}
+
+.fx-toggle-row:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.fx-toggle-row input[type="checkbox"] {
+  accent-color: var(--accent-sky);
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+}
+
+.fx-toggle-label {
+  flex: 1;
+  color: var(--text-primary);
+}
+
+.mini-mono-tag {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #a7f3d0;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(52, 211, 153, 0.28);
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+/* Thẻ điều khiển Sương mù chuyên biệt */
+.fog-control-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 11px;
+  background: linear-gradient(160deg, rgba(16, 34, 54, 0.72), rgba(10, 21, 36, 0.78));
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.fog-control-card.is-fog-off {
+  background: rgba(15, 23, 38, 0.56);
+  border-color: rgba(148, 163, 184, 0.22);
+}
+
+.fog-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.fog-title-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fog-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: var(--accent-sky);
+}
+
+.fog-card-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.kbd-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 4px;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.fog-switch-btn {
+  padding: 5px 11px;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.fog-switch-btn.is-on {
+  color: #062536;
+  background: linear-gradient(135deg, #7dd3fc, #38bdf8);
+  border: 1px solid rgba(186, 230, 253, 0.7);
+  box-shadow: 0 2px 10px rgba(56, 189, 248, 0.35);
+}
+
+.fog-switch-btn.is-off {
+  color: #fde68a;
+  background: rgba(251, 191, 36, 0.16);
+  border: 1px solid rgba(251, 191, 36, 0.48);
+}
+
+.fog-slider-block {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.fog-slider-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.fog-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(148, 163, 184, 0.3), rgba(56, 189, 248, 0.75));
+  outline: none;
+  cursor: pointer;
+}
+
+.fog-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid #38bdf8;
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.7);
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+.fog-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.14);
+}
+
+.fog-slider::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid #38bdf8;
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.7);
+  cursor: pointer;
+}
+
+.fog-quick-presets {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+
+.fog-chip {
+  padding: 5px 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.fog-chip:hover {
+  color: #ffffff;
+  background: rgba(56, 189, 248, 0.16);
+}
+
+.fog-chip.active {
+  color: #e0f2fe;
+  background: rgba(56, 189, 248, 0.26);
+  border-color: rgba(56, 189, 248, 0.72);
+}
+
+/* Lỗi khởi tạo */
+.error-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(7, 13, 24, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  font-size: 15px;
+  color: #fecaca;
+}
+
+.mobile-only-btn {
+  display: none;
+}
+
+/* Cần điều khiển bay cảm ứng trên điện thoại */
+.mobile-touch-pad {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(104px + env(safe-area-inset-bottom));
+  z-index: 24;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.touch-joy-base {
+  pointer-events: auto;
+  position: relative;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: rgba(12, 22, 34, 0.56);
+  border: 1.5px solid rgba(56, 189, 248, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  touch-action: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.touch-joy-ring {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  border: 1px dashed rgba(186, 220, 238, 0.32);
+  pointer-events: none;
+}
+
+.touch-joy-knob {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.9), rgba(16, 185, 129, 0.9));
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.45);
+  pointer-events: none;
+  transform: translate(0px, 0px);
+}
+
+.touch-elev-stack {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.touch-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 74px;
+  min-height: 42px;
+  padding: 0 12px;
+  border-radius: 12px;
+  background: rgba(12, 22, 34, 0.72);
+  border: 1px solid rgba(186, 220, 238, 0.35);
+  color: #f0f9ff;
+  font-size: 12px;
+  font-weight: 700;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  touch-action: none;
+}
+
+.touch-action-btn:active,
+.touch-action-btn.is-pressed {
+  background: rgba(56, 189, 248, 0.38);
+  border-color: rgba(125, 211, 252, 0.9);
+}
+
+/* Thẻ thông tin tọa độ & thao tác phụ trên Mobile Bottom Sheet */
+.mobile-gps-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px 10px;
+  border-radius: 11px;
+  background: rgba(8, 15, 28, 0.68);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+}
+
+.mobile-gps-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.mobile-gps-coords {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-secondary);
+  line-height: 1.35;
+}
+
+.mobile-quick-actions-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+@media (max-width: 1540px) {
+  .top-quick-bar .kbd-tag {
+    display: none;
+  }
+
+  .top-quick-bar {
+    gap: 5px;
+  }
+
+  .quick-pill-btn,
+  .toggle-panel-btn {
+    padding: 6px 9px;
+  }
+}
+
+@media (max-width: 1380px) {
+  .atlas-hide-sm,
+  .atlas-hide-md,
+  .gps-cell-local {
+    display: none;
+  }
+
+  .quick-pill-btn,
+  .toggle-panel-btn {
+    padding: 7px 8px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 1080px) and (min-width: 769px) {
+  #render-badge {
+    display: none;
+  }
+
+  .hud-brand {
+    padding: 7px 10px;
+  }
+
+  .top-quick-bar {
+    gap: 4px;
+  }
+
+  .quick-pill-btn,
+  .toggle-panel-btn {
+    padding: 6px 7px;
+    font-size: 10.5px;
+  }
+}
+
+@media (max-width: 900px) {
+  .mobile-only-btn {
+    display: inline-flex;
+  }
+
+  .atlas-hide-xs,
+  .atlas-hide-sm,
+  .atlas-hide-md {
+    display: none;
+  }
+
+  .sheet-grabber {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 2px 0 6px;
+    flex-shrink: 0;
+    cursor: grab;
+    touch-action: pan-y;
+  }
+
+  .sheet-grabber span {
+    width: 40px;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(186, 220, 238, 0.38);
+  }
+
+  .minimap-panel {
+    display: none;
+  }
+
+  .control-panel {
+    top: auto;
+    left: 8px;
+    right: 8px;
+    bottom: calc(64px + env(safe-area-inset-bottom));
+    width: auto;
+    max-height: 56vh;
+    padding: 10px 14px 14px;
+    border-radius: 22px 22px 14px 14px;
+    z-index: 28;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+  }
+
+  .control-panel.collapsed {
+    transform: translateY(calc(100% + 24px));
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .preset-btn,
+  .camera-btn,
+  .quality-btn,
+  .fog-chip,
+  .action-btn {
+    min-height: 38px;
+  }
+
+  .landmark-popup {
+    left: 8px;
+    right: 8px;
+    bottom: calc(64px + env(safe-area-inset-bottom));
+    width: auto;
+    max-height: 52vh;
+    padding: 10px 14px 14px;
+    border-radius: 22px 22px 14px 14px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    z-index: 27;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+  }
+
+  .landmark-popup:not(.hidden) {
+    animation: atlasSheetUp 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .mobile-touch-pad {
+    z-index: 31;
+    bottom: calc(68px + env(safe-area-inset-bottom));
+  }
+
+  body:has(#dalat-mobile-pad:not(.hidden)) .control-panel,
+  body:has(#dalat-mobile-pad:not(.hidden)) .landmark-popup {
+    bottom: calc(190px + env(safe-area-inset-bottom));
+    max-height: 38vh;
+  }
+
+  .atlas-modal-overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .atlas-modal-card {
+    width: 100%;
+    max-width: none;
+    max-height: 82vh;
+    border-radius: 22px 22px 0 0;
+    padding: 14px 14px calc(16px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 768px) {
+  .hud-brand {
+    top: max(8px, env(safe-area-inset-top));
+    left: 10px;
+    right: 60px;
+    max-width: none;
+    height: 44px;
+    max-height: 52px;
+    padding: 6px 10px;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .brand-row {
+    min-width: 0;
+    gap: 7px;
+  }
+
+  .hud-brand h1 {
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .brand-title-full {
+    display: none;
+  }
+
+  .brand-title-short {
+    display: inline;
+  }
+
+  .status-chips {
+    margin-top: 0;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  #mode-badge,
+  #render-badge,
+  #tile-count-badge {
+    display: none;
+  }
+
+  #fps-badge {
+    font-size: 10.5px;
+    padding: 2px 8px;
+  }
+
+  .tour-banner {
+    top: calc(60px + env(safe-area-inset-top));
+    left: 10px;
+    right: 10px;
+    width: auto;
+    transform: none;
+    padding: 8px 12px;
+    border-radius: 13px;
+  }
+
+  .hud-bottom,
+  .quick-help-popover {
+    display: none !important;
+  }
+
+  /* Duy nhất 1 thanh Dock ngang ở cạnh dưới Mobile (<= 60px cả safe-area) */
+  .top-quick-bar {
+    top: auto;
+    left: 8px;
+    right: 8px;
+    bottom: max(6px, env(safe-area-inset-bottom));
+    height: 52px;
+    max-height: 54px;
+    padding: 4px;
+    gap: 4px;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    border-radius: 16px;
+    background: rgba(10, 19, 31, 0.88);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-soft);
+  }
+
+  #quick-nav-mode-btn,
+  #quick-walk-btn,
+  #capture-4k-btn,
+  #cinema-mode-btn {
+    display: none;
+  }
+
+  #quick-fog-label,
+  #quick-quality-label {
+    display: none;
+  }
+
+  .mobile-dock-label {
+    display: inline;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+
+  .top-quick-bar .quick-pill-btn,
+  .top-quick-bar .toggle-panel-btn {
+    flex: 1 1 0;
+    min-width: 44px;
+    min-height: 44px;
+    height: 44px;
+    padding: 4px 2px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    font-size: 10px;
+    border-radius: 11px;
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .top-quick-bar .quick-pill-btn:hover,
+  .top-quick-bar .toggle-panel-btn:hover {
+    transform: none;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .top-quick-bar .quick-pill-btn.is-active {
+    background: rgba(56, 189, 248, 0.2);
+    border-color: rgba(56, 189, 248, 0.55);
+    color: #e0f2fe;
+  }
+
+  .top-quick-bar .quick-pill-btn.is-off {
+    background: rgba(251, 191, 36, 0.14);
+    border-color: rgba(251, 191, 36, 0.44);
+    color: #fde68a;
+  }
+
+  .panel-section.mobile-only-section {
+    display: flex;
+  }
+
+  .exit-cinema-pill {
+    top: max(10px, env(safe-area-inset-top));
+    right: 10px;
+  }
+}
+
+/* ============================================================================
+ * CHẾ ĐỘ THAO TÁC CHUẨN SKETCHUP (TOOLBAR, VCB, SCENES, PIE MENU, SHORTCUTS)
+ * ============================================================================ */
+
+.nav-mode-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.su-panel-extras {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.su-mini-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #e0f2fe;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.36);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.su-mini-action-btn:hover {
+  background: rgba(56, 189, 248, 0.28);
+  border-color: rgba(56, 189, 248, 0.72);
+}
+
+.su-help-pill {
+  padding-inline: 10px;
+}
+
+.su-toolbar {
+  position: fixed;
+  top: 152px;
+  left: 16px;
+  z-index: 23;
+  max-width: calc(100vw - 380px);
+  padding: 6px;
+  border-radius: 14px;
+}
+
+.su-toolbar-scroll {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  max-width: 470px;
+}
+
+.su-tool-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 32px;
+  padding: 0 7px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.su-tool-btn:hover {
+  background: rgba(56, 189, 248, 0.22);
+  border-color: rgba(56, 189, 248, 0.55);
+}
+
+.su-tool-btn.active {
+  color: #062219;
+  background: linear-gradient(135deg, #6ee7b7, #38bdf8);
+  border-color: rgba(186, 230, 253, 0.85);
+  box-shadow: 0 2px 10px rgba(56, 189, 248, 0.35);
+}
+
+.su-tool-kbd {
+  position: absolute;
+  right: 2px;
+  bottom: 1px;
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  line-height: 1;
+  opacity: 0.72;
+}
+
+.su-mini-txt {
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.su-sep {
+  width: 1px;
+  height: 22px;
+  background: rgba(186, 220, 238, 0.25);
+  margin: 0 2px;
+}
+
+.su-scene-bar {
+  position: fixed;
+  top: 62px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 23;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: 12px;
+  max-width: min(560px, calc(100vw - 440px));
+}
+
+.su-scene-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.su-scene-chip.active {
+  background: rgba(56, 189, 248, 0.28);
+  border-color: rgba(56, 189, 248, 0.85);
+  color: #ffffff;
+}
+
+.su-scene-del {
+  background: none;
+  border: none;
+  color: #cbd5e1;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 2px;
+}
+
+.su-scene-del:hover {
+  color: #f87171;
+}
+
+.su-vcb-bar {
+  position: fixed;
+  right: 364px;
+  bottom: 84px;
+  z-index: 24;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px;
+  border-radius: 11px;
+  font-size: 11.5px;
+}
+
+.su-vcb-tool {
+  font-weight: 700;
+  color: #6ee7b7;
+}
+
+.su-vcb-label {
+  color: var(--text-secondary);
+}
+
+.su-vcb-value {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: #ffffff;
+  background: rgba(8, 15, 28, 0.65);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.su-zoom-box {
+  position: fixed;
+  z-index: 40;
+  border: 2px dashed #38bdf8;
+  background: rgba(56, 189, 248, 0.14);
+  pointer-events: none;
+}
+
+.su-toast {
+  position: fixed;
+  top: 66px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 45;
+  padding: 8px 16px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #f0f9ff;
+  background: rgba(8, 17, 30, 0.9);
+  border: 1px solid rgba(56, 189, 248, 0.62);
+  border-radius: 999px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.su-label-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 18;
+}
+
+.su-measure-tag {
+  position: absolute;
+  transform: translate(-50%, -120%);
+  padding: 3px 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 6px;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+}
+
+.su-tag-measure {
+  color: #1c1917;
+  background: rgba(250, 204, 21, 0.95);
+  border: 1px solid #fef08a;
+}
+
+.su-tag-dimension {
+  color: #062536;
+  background: rgba(56, 189, 248, 0.95);
+  border: 1px solid #bae6fd;
+}
+
+.su-tag-protractor {
+  color: #3b0764;
+  background: rgba(244, 114, 182, 0.95);
+  border: 1px solid #fbcfe8;
+}
+
+/* Curic Pie Menu */
+.su-pie-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(4, 10, 18, 0.25);
+}
+
+.su-pie-wheel {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.su-pie-center {
+  position: absolute;
+  width: 78px;
+  height: 78px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: rgba(12, 22, 34, 0.9);
+  border: 2px solid rgba(56, 189, 248, 0.72);
+  color: #bae6fd;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+
+.su-pie-item {
+  position: absolute;
+  left: -38px;
+  top: -22px;
+  width: 76px;
+  height: 44px;
+  border-radius: 10px;
+  background: rgba(12, 22, 34, 0.88);
+  border: 1px solid rgba(186, 220, 238, 0.35);
+  color: #ffffff;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.su-pie-item strong {
+  font-size: 10.5px;
+  line-height: 1.1;
+}
+
+.su-pie-item span {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: #7dd3fc;
+}
+
+.su-pie-item:hover {
+  background: rgba(14, 116, 144, 0.92);
+  border-color: #7dd3fc;
+}
+
+/* Modal Tra Cứu Phím Tắt SketchUp */
+.su-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(4, 10, 18, 0.65);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.su-modal-card {
+  width: min(760px, 95vw);
+  max-height: 82vh;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 18px;
+}
+
+.su-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.su-modal-head h3 {
+  margin: 0;
+  font-size: 15.5px;
+  color: #ffffff;
+}
+
+.su-modal-sub {
+  margin: 2px 0 0;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+.su-search-input {
+  width: 100%;
+  padding: 9px 12px;
+  font-size: 13px;
+  color: #ffffff;
+  background: rgba(8, 15, 28, 0.72);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  border-radius: 9px;
+  outline: none;
+}
+
+.su-search-input:focus {
+  border-color: #38bdf8;
+}
+
+.su-table-wrap {
+  overflow-y: auto;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+.su-shortcuts-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.su-shortcuts-table th,
+.su-shortcuts-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.su-shortcuts-table th {
+  position: sticky;
+  top: 0;
+  background: rgba(12, 24, 40, 0.96);
+  color: var(--text-secondary);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.su-tbl-group {
+  font-size: 10.5px;
+  color: #7dd3fc;
+  font-weight: 600;
+}
+
+.su-tbl-kbd {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: #fef3c7;
+  background: rgba(251, 191, 36, 0.16);
+  border: 1px solid rgba(251, 191, 36, 0.42);
+  padding: 2px 7px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+/* Chế độ Hide Dialogs (Ctrl+H / Ctrl+D) */
+body.su-dialogs-hidden .hud-brand,
+body.su-dialogs-hidden .control-panel,
+body.su-dialogs-hidden .minimap-panel,
+body.su-dialogs-hidden .hud-bottom,
+body.su-dialogs-hidden .top-quick-bar,
+body.su-dialogs-hidden .su-toolbar,
+body.su-dialogs-hidden .su-scene-bar,
+body.su-dialogs-hidden .su-vcb-bar {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Con trỏ theo công cụ SketchUp */
+#viewport-container[data-su-tool="select"] { cursor: default; }
+#viewport-container[data-su-tool="orbit"],
+#viewport-container[data-su-tool="look_around"] { cursor: grab; }
+#viewport-container[data-su-tool="pan"] { cursor: move; }
+#viewport-container[data-su-tool="zoom"],
+#viewport-container[data-su-tool="zoom_window"] { cursor: zoom-in; }
+#viewport-container[data-su-tool="measure"],
+#viewport-container[data-su-tool="dimension"],
+#viewport-container[data-su-tool="protractor"],
+#viewport-container[data-su-tool="position_camera"],
+#viewport-container[data-su-tool="paint"] { cursor: crosshair; }
+#viewport-container[data-su-tool="eraser"] { cursor: cell; }
+
+@media (max-width: 768px) {
+  .su-toolbar {
+    top: calc(60px + env(safe-area-inset-top));
+    left: 10px;
+    right: 10px;
+    max-width: none;
+  }
+
+  .su-toolbar-scroll {
+    max-width: none;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+  }
+
+  .su-vcb-bar,
+  .su-scene-bar,
+  .su-help-pill {
+    display: none;
+  }
+}
+
+/* ============================================================================
+ * ARCHITECTURAL ATLAS: PANEL TABS, MODAL TÌM KIẾM, CINEMA MODE & BOTTOM SHEET
+ * ============================================================================ */
+
+.sheet-grabber {
+  display: none;
+}
+
+.atlas-panel-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  padding: 4px;
+  border-radius: 11px;
+  background: rgba(8, 15, 28, 0.72);
+  border: 1px solid rgba(186, 220, 238, 0.16);
+  flex-shrink: 0;
+}
+
+.atlas-tab {
+  padding: 6px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: center;
+  white-space: nowrap;
+  transition: all 0.16s ease;
+}
+
+.atlas-tab:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.atlas-tab.active {
+  color: #e0f2fe;
+  background: rgba(56, 189, 248, 0.22);
+  border-color: rgba(56, 189, 248, 0.58);
+  box-shadow: 0 2px 8px rgba(56, 189, 248, 0.22);
+}
+
+.panel-section.atlas-tab-hidden {
+  display: none;
+}
+
+/* Modal Tìm kiếm Atlas (Ctrl+K) */
+.atlas-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  background: rgba(4, 10, 18, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.atlas-modal-card {
+  width: min(680px, 94vw);
+  max-height: 82vh;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 20px;
+  border-color: rgba(186, 220, 238, 0.28);
+  animation: atlasModalPop 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.atlas-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.atlas-modal-head h3 {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+}
+
+.atlas-modal-sub {
+  margin: 3px 0 0;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+.atlas-search-box-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px 0 12px;
+  background: rgba(8, 15, 28, 0.78);
+  border: 1px solid rgba(56, 189, 248, 0.36);
+  border-radius: 11px;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.atlas-search-box-wrap:focus-within {
+  border-color: var(--accent-sky);
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.18);
+}
+
+.atlas-search-box-icon {
+  color: var(--accent-sky);
+}
+
+.atlas-search-input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 4px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: #ffffff;
+  background: transparent;
+  border: none;
+  outline: none;
+}
+
+.atlas-search-input::placeholder {
+  color: rgba(168, 192, 212, 0.65);
+}
+
+.atlas-result-count {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #a7f3d0;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(52, 211, 153, 0.32);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.atlas-category-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.atlas-cat-chip {
+  padding: 5px 11px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.atlas-cat-chip:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.atlas-cat-chip.active {
+  color: #ecfdf5;
+  background: rgba(52, 211, 153, 0.22);
+  border-color: rgba(52, 211, 153, 0.7);
+  box-shadow: 0 0 10px rgba(52, 211, 153, 0.2);
+}
+
+.atlas-search-results {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-y: auto;
+  max-height: 50vh;
+  padding-right: 4px;
+}
+
+.atlas-result-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  text-align: left;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(186, 220, 238, 0.14);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+
+.atlas-result-item:hover,
+.atlas-result-item.active,
+.atlas-result-item.is-selected {
+  background: rgba(52, 211, 153, 0.16);
+  border-color: rgba(52, 211, 153, 0.6);
+  transform: translateY(-1px);
+}
+
+.atlas-result-main {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.atlas-result-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.atlas-result-title {
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.atlas-item-badge {
+  flex-shrink: 0;
+  font-size: 10px;
+  font-weight: 600;
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(52, 211, 153, 0.36);
+  padding: 1px 6px;
+  border-radius: 5px;
+}
+
+.atlas-result-sub {
+  font-size: 11px;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.atlas-result-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.atlas-result-badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: #bae6fd;
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.34);
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+.atlas-empty-state {
+  padding: 26px 16px;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  border: 1px dashed rgba(186, 220, 238, 0.2);
+  border-radius: 10px;
+}
+
+/* Chế độ Điện Ảnh (Cinema Mode) */
+.exit-cinema-pill {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 48;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #f0f9ff;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: opacity 0.22s ease, transform 0.22s ease, background 0.18s ease, border-color 0.18s ease;
+}
+
+.exit-cinema-pill:hover {
+  background: var(--glass-bg-hover);
+  border-color: rgba(56, 189, 248, 0.65);
+}
+
+body.cinema-mode .hud-brand,
+body.cinema-mode .control-panel,
+body.cinema-mode .minimap-panel,
+body.cinema-mode .hud-bottom,
+body.cinema-mode .quick-help-popover,
+body.cinema-mode .top-quick-bar,
+body.cinema-mode .compass-widget,
+body.cinema-mode .tour-banner,
+body.cinema-mode .su-toolbar,
+body.cinema-mode .su-scene-bar,
+body.cinema-mode .su-vcb-bar,
+body.cinema-mode .mobile-touch-pad {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+body.cinema-mode .hud-brand,
+body.cinema-mode .top-quick-bar {
+  transform: translateY(-10px);
+}
+
+body.cinema-mode .hud-bottom,
+body.cinema-mode .minimap-panel {
+  transform: translateY(10px);
+}
+
+body.cinema-mode .exit-cinema-pill,
+body.cinema-mode #exit-cinema-btn.hidden {
+  display: inline-flex !important;
+  opacity: 0.92;
+  pointer-events: auto;
+}
+
+@keyframes atlasModalPop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes atlasSheetUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* La bàn Bắc–Nam v2.5 */
+.compass-widget {
+  position: fixed;
+  top: 84px;
+  left: 16px;
+  z-index: 25;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  border: 1px solid rgba(186, 220, 238, 0.34);
+  transition: transform 0.16s ease, border-color 0.16s ease, opacity 0.28s ease, top 0.2s ease;
+}
+
+body.su-mode-active .compass-widget {
+  top: 196px;
+}
+
+.compass-widget:hover {
+  border-color: rgba(56, 189, 248, 0.78);
+  transform: scale(1.06);
+}
+
+.compass-needle {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.06s linear;
+}
+
+.compass-n {
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 9px;
+  font-weight: 800;
+  color: #fca5a5;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+  line-height: 1;
+}
+
+.compass-needle-north {
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-bottom: 10px solid #ef4444;
+}
+
+.compass-needle-south {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 10px solid #cbd5e1;
+}
+
+@media (max-width: 768px) {
+  .compass-widget {
+    top: max(8px, env(safe-area-inset-top));
+    right: 10px;
+    left: auto;
+    width: 44px;
+    height: 44px;
+  }
+
+  body.su-mode-active .compass-widget {
+    top: max(8px, env(safe-area-inset-top));
+  }
+
+  .compass-needle {
+    width: 26px;
+    height: 26px;
+  }
+}
