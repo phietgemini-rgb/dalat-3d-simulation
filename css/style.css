@@ -970,13 +970,13 @@ body.minimap-collapsed .landmark-popup {
   bottom: 16px;
   width: fit-content;
   max-width: calc(100vw - 32px);
-  padding: 6px 12px;
+  padding: 6px 10px 6px 16px;
   border-radius: 999px;
   z-index: 20;
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   transition: opacity 0.28s ease, transform 0.28s ease;
 }
 
@@ -985,6 +985,8 @@ body.minimap-collapsed .landmark-popup {
   flex-wrap: nowrap;
   align-items: center;
   gap: 12px;
+  padding-right: 14px;
+  border-right: 1px solid rgba(148, 163, 184, 0.28);
 }
 
 .gps-cell {
