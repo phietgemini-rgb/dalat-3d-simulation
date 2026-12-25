@@ -1,3 +1,19 @@
+# DALAT 3D SIMULATION v3.1 — Kiểm Định Đồng Bộ Drive, Tối Ưu Tải Tile, Tinh Chỉnh Nắng Sớm & Gọn Radar HUD (2026-12-25)
+
+## Nâng cấp nổi bật trong v3.1
+
+### 1. Rà lọc & kiểm định định lượng dữ liệu Drive (21–25/12/2026)
+- Quét toàn bộ **25 thư mục 3D chuẩn** trên Google Drive (`0` GLB mới sau ngày 21/12/2026).
+- Kiểm định định lượng **587 GLB** phát sinh trong 3 thư mục `neon_*` (`neon_satellite_dem_tiles`: 171, `neon_osm_buildings`: 384, `neon_water_waterfalls`: 32): phát hiện `neon_satellite_dem_tiles` lệch cao độ nghiêm trọng so với ESA Copernicus GLO-30 DEM (`T_E01_S01` lệch `+211.5 m`, `T_E00_S01` `+109.7 m`, `T_W03_N00` `+120.6 m / -114.0 m`, `T_E00_N00` `+14.4 m`), `neon_osm_buildings` mất `60–70%` số tam giác và dải nhà sát Hồ Xuân Hương (`T_E00_N00_Q3`: `25.407` tris so với bản chuẩn `86.170` tris). **Đã chặn ghi đè** để bảo toàn độ chuẩn xác địa hình và kiến trúc v2.9/v3.0 (`930` GLB, `0` lỗi header, lớn nhất `8.99 MB`).
+- Cập nhật `00_STATE/PROJECT_CONFIG.json` trên Drive trỏ trực tiếp về kho `phietgemini-rgb/dalat-3d-simulation` và trang live GitHub Pages.
+
+### 2. Tối ưu tốc độ nạp Tile, khí quyển sương sớm & UI (`js/realtime_renderer.js`, `js/dalat_world_engine.js`, `js/tile_streamer.js`, `js/minimap_hud.js`, `css/style.css`, `sw.js`)
+- Nâng luồng tải song song `maxConcurrentStreams` (`fast: 4→6`, `balanced/ultra: 6→8`) cùng ngân sách commit khung hình (`6.5 ms / 2` → `8.0 ms / 3`) giúp nạp đầy ô trung tâm nhanh hơn.
+- Tinh chỉnh chế độ mặc định **Sương sớm (06:15)** (`fog_density 0.000145→0.000120`, bầu trời sớm trong và ấm vàng dịu hơn, `gradeContrast 1.11`, `gradeSaturation 1.10`) tăng độ nét khối công trình ven hồ.
+- Thu gọn nhãn chân **Radar LOD** trên 1 dòng sắc nét (`T_E00_N00 • LOD 31/297 ô`, kèm tooltip chi tiết), nâng nhẹ thanh GPS đáy Desktop (`bottom: 16px`), làm mới cache `?v=20261225a` và `dalat-3d-assets-v30`.
+
+---
+
 # DALAT 3D SIMULATION v2.9 — Dựng Sâu 34 Hero & 6 Biệt Thự Pháp, Điêu Khắc Thác Blender 5.3, Nắng Xiên/SSAO & Cảnh Quan Ven Hồ (2026-12-15)
 
 ## Nâng cấp nổi bật trong v2.9

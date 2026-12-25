@@ -383,14 +383,14 @@
       this.queuedUrls = new Set();
       this._streamQueue = [];
       this._activeStreams = 0;
-      this._maxConcurrentStreams = 4;
+      this._maxConcurrentStreams = 6;
       this._completedStreamCount = 0;
       this._lastRebuildCount = 0;
       this._interactionPaused = false;
       this._pendingPickableRebuild = false;
       this._pendingCommits = [];
-      this._commitBudgetMs = 6.5;
-      this._maxCommitsPerFrame = 2;
+      this._commitBudgetMs = 8.0;
+      this._maxCommitsPerFrame = 3;
       this._totalCommittedNodes = 0;
       this._lastCommitFlushAt = 0;
       this._commitFallbackTimer = null;

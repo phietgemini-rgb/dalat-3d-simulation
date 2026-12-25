@@ -735,7 +735,8 @@
       if (statEl) {
         const curTile = window.DALAT_COORDS.tileIndicesForXY(camX, camYNorth);
         const curTid = window.DALAT_COORDS.formatTileId(curTile.ix, curTile.iy);
-        statEl.textContent = `${curTid} • Active LOD: ${loadedLodCount} ô • Đã dựng: ${builtTileCount} ô`;
+        statEl.textContent = `${curTid} • LOD ${loadedLodCount}/${builtTileCount} ô`;
+        statEl.title = `Ô hiện tại: ${curTid} • Đang mở LOD: ${loadedLodCount} ô • Đã dựng: ${builtTileCount} ô`;
       }
     }
   }

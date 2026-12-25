@@ -21,17 +21,17 @@
     {
       id: 'early_mist',
       name_vi: 'Sương sớm (06:15)',
-      sky_hex: '#92BCE3',
-      fog_hex: '#CADEEF',
-      fog_density: 0.000145,
-      sun_hex: '#FFE6B8',
-      sun_intensity: 2.30,
+      sky_hex: '#7BB0E4',
+      fog_hex: '#CEE0F0',
+      fog_density: 0.00012,
+      sun_hex: '#FFE2B0',
+      sun_intensity: 2.38,
       sun_elevation_deg: 28,
       sun_azimuth_deg: 95,
       ambient_hex: '#94B8DC',
       ambient_intensity: 0.42,
       ground_hex: '#3E4B3B',
-      emissive_scale: 0.28,
+      emissive_scale: 0.26,
     },
     {
       id: 'highland_noon',
@@ -89,7 +89,7 @@
 
   const SOLAR_KEYFRAMES = [
     { h: 5.0, sky: '#182442', fog: '#2B3B5E', dens: 0.00024, sun: '#FFAA6E', si: 0.65, amb: '#3A4F7A', ai: 0.32, gnd: '#242A28', em: 1.15, mist: 0.65 },
-    { h: 6.25, sky: '#92BCE3', fog: '#CADEEF', dens: 0.000145, sun: '#FFE6B8', si: 2.30, amb: '#94B8DC', ai: 0.42, gnd: '#3E4B3B', em: 0.28, mist: 0.58 },
+    { h: 6.25, sky: '#7BB0E4', fog: '#CEE0F0', dens: 0.00012, sun: '#FFE2B0', si: 2.38, amb: '#94B8DC', ai: 0.42, gnd: '#3E4B3B', em: 0.26, mist: 0.44 },
     { h: 9.0, sky: '#6EA8E4', fog: '#BCD7EE', dens: 0.00011, sun: '#FFF2D6', si: 2.34, amb: '#9AC0E4', ai: 0.41, gnd: '#384637', em: 0.0, mist: 0.32 },
     { h: 11.5, sky: '#5D9EE2', fog: '#B4D3EE', dens: 0.000085, sun: '#FFF4DF', si: 2.38, amb: '#A8CAEA', ai: 0.40, gnd: '#344234', em: 0.0, mist: 0.14 },
     { h: 15.2, sky: '#70A8DF', fog: '#C4D7E8', dens: 0.00011, sun: '#FFEBC8', si: 2.36, amb: '#9ABBE0', ai: 0.41, gnd: '#3A4638', em: 0.05, mist: 0.22 },
