@@ -95,6 +95,13 @@
       this.scene = scene;
       this.pbrLibrary = pbrLibrary || null;
       this.loader = typeof THREE.GLTFLoader === 'function' ? new THREE.GLTFLoader() : null;
+      if (this.loader && typeof THREE.DRACOLoader === 'function') {
+        const dracoLoader = new THREE.DRACOLoader();
+        dracoLoader.setDecoderPath('./js/vendor/draco/');
+        if (typeof dracoLoader.preload === 'function') dracoLoader.preload();
+        this.loader.setDRACOLoader(dracoLoader);
+        this.dracoLoader = dracoLoader;
+      }
       this.group = new THREE.Group();
       this.group.name = 'layer_live_traffic';
       this.scene.add(this.group);

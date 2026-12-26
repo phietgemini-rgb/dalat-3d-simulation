@@ -1,3 +1,30 @@
+# DALAT 3D SIMULATION v3.2 — Nén Draco Toàn Kho (-83.6%), Kiểm Toán Drive Neon, Khử Chồng Nhãn AABB & Fresnel Hoàng Hôn/Đêm 2700K (2026-12-26)
+
+## Nâng cấp nổi bật trong v3.2
+
+### 1. Bật Nén Draco Toàn Kho & Tương Thích Three.js r128 (`js/vendor/DRACOLoader.js`, `js/vendor/draco/`, `scripts/draco_compress_worker.mjs`, `scripts/glb_toolkit.py`, `scripts/sync_from_drive.py`, `sw.js`)
+- Nhúng `THREE.DRACOLoader` và bộ giải mã WebAssembly (`draco_decoder.js`, `draco_decoder.wasm`, `draco_wasm_wrapper.js`) vào `index.html`, `js/tile_streamer.js`, `js/traffic_streamer.js` và bộ đệm ngoại tuyến `sw.js` (`dalat-3d-assets-v32`, hỗ trợ `.wasm`).
+- Cập nhật `validate_glb_file` trong `scripts/glb_toolkit.py` và các hàm đọc GLB trong `scripts/sync_from_drive.py` để hỗ trợ an toàn `KHR_draco_mesh_compression` (`bufferView` hợp lệ, `min`/`max` hữu hạn, `0` NaN/Inf).
+- Sao chép và kiểm tra `scripts/draco_compress_worker.mjs` (đảm bảo dùng đúng `encoderModule.TEX_COORD` thay vì `TEXCOORD_0`, và bỏ qua nén Draco với primitive có `COLOR_0` linear để bảo toàn màu đá bazan ẩm rêu của 4 thác nước), nén hàng loạt **705/709 GLB** thuộc 9 thư mục chuẩn (`osm_true_buildings`, `building_tiles`, `french_villas`, `hero_landmarks_ultra`, `osm_true_roads_hydro`, `urban_life_props`, `ring3_districts_ultra`, `agri_landscapes`, `water_bodies`):
+  - Giảm dung lượng nhóm nén từ **`1,279.03 MB` → `209.75 MB`** (tiết kiệm **`1,069.28 MB` = `83.6%`**).
+  - Tổng dung lượng repo (không tính `.git`) giảm từ **`1,636.66 MB` → `568.19 MB`** (vượt xa mục tiêu `< 950 MB`).
+  - Bảo toàn **100% nguyên bản raw float32** cho **118/118** tệp trong `assets/satellite_dem_tiles` (`0` Draco) và **4/4** tệp thác nước `assets/natural_wonders_pbr` (`COLOR_0` linear nguyên bản, `4.49 MB`, khắc phục lỗi quantize 8-bit làm sẫm đá bazan).
+  - `validate_glb_file`: **`709/709` đạt chuẩn**, `0` lỗi worker, `0` NaN/Inf.
+
+### 2. Kiểm toán định lượng 200 GLB Drive mới (`25/12 08:40 → 26/12/2026`)
+- Quét toàn bộ thư mục Drive `DALAT_3D_SIMULATION\02_ASSETS_3D`: **`0` GLB mới** ở 25 thư mục chuẩn, **`200` GLB mới** ở 3 thư mục `neon_*`:
+  - `neon_satellite_dem_tiles` (`58` tệp / `49` tile duy nhất): **Chặn 49/49** do sai lệch cao độ nghiêm trọng so với Copernicus GLO-30 DEM (`T_E00_N00`: `max = 89.12 m`, `T_E00_S01`: `156.81 m`, `T_W03_S03`: `394.46 m`, `T_E01_S03`: `381.26 m`).
+  - `neon_osm_buildings` (`132` tệp / `36` quý tile duy nhất): **Chặn 36/36** do tụt tam giác tới **`-70.6%`** tại lõi Hồ Xuân Hương (`T_E00_N00_Q3`: `25,315 / 86,170` tris, `Q1`: `24,694 / 61,849` tris) và lệch cao độ đáy DEM (`-9.11 m` đến `-38.86 m`).
+  - `neon_water_waterfalls` (`10` tệp `N19_W203..W212_*_8hotspots_fix.glb`): **Chặn 10/10** vì là mảng ngoài không ánh xạ.
+- Tái tạo `api/world-index.json`: **`847` GLB**, **`306` tile**, `0` URL hỏng.
+
+### 3. Khử chồng nhãn AABB theo trọng số ưu tiên & Tinh chỉnh Fresnel / Đèn đêm 2700K (`js/tile_streamer.js`, `js/dalat_world_engine.js`, `js/realtime_renderer.js`, `index.html`)
+- Triển khai **Exact Screen-Space AABB Collision Declutter** theo điểm ưu tiên địa danh (Hồ Xuân Hương `100`, Chợ Đà Lạt `98`, Nhà thờ Con Gà `96`, Quảng trường Lâm Viên `95`, Ga Đà Lạt `94`, Dinh Bảo Đại `92`, Thiền viện Trúc Lâm `90`, Đỉnh Langbiang `88`), loại bỏ triệt để tình trạng chồng nhãn trên `1920×1080` (`3→0`), `1440×900` (`3→0`), `390×844` (`0`) và `375×812` (`0`).
+- Nâng shader mặt nước lên `dalat_realtime_water_v8`, tinh chỉnh phản xạ Fresnel hoàng hôn (`0.036 + 0.90·(1-N·V)^4.1`) và sắc độ phản chiếu đèn đêm ấm `2700K` ven Hồ Xuân Hương (`sunset_lake` `waterNightGlow: 0.45→0.58`, `mountain_night` `#FFBC6B`).
+- Nâng cache-buster toàn bộ CSS/JS trong `index.html` lên `?v=20261226a`.
+
+---
+
 # DALAT 3D SIMULATION v3.1 — Kiểm Định Đồng Bộ Drive, Tối Ưu Tải Tile, Tinh Chỉnh Nắng Sớm & Gọn Radar HUD (2026-12-25)
 
 ## Nâng cấp nổi bật trong v3.1

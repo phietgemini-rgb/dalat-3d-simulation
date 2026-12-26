@@ -750,6 +750,8 @@ def _build_terrain_sampler(terrain_glb: pathlib.Path):
             if pi is None:
                 continue
             pa = g["accessors"][pi]
+            if "bufferView" not in pa:
+                continue
             pbv = g["bufferViews"][pa["bufferView"]]
             poff = bo + pbv.get("byteOffset", 0) + pa.get("byteOffset", 0)
             arr = np.frombuffer(raw, dtype="<f4", count=pa["count"] * 3, offset=poff).reshape(-1, 3)
@@ -825,11 +827,13 @@ def _load_lake_tris_xz():
                     if pi is None or ii is None:
                         continue
                     pa = g["accessors"][pi]
+                    ia = g["accessors"][ii]
+                    if "bufferView" not in pa or "bufferView" not in ia:
+                        continue
                     pbv = g["bufferViews"][pa["bufferView"]]
                     pos = np.frombuffer(
                         raw, dtype="<f4", count=pa["count"] * 3, offset=bo + pbv.get("byteOffset", 0) + pa.get("byteOffset", 0)
                     ).reshape(-1, 3)
-                    ia = g["accessors"][ii]
                     ibv = g["bufferViews"][ia["bufferView"]]
                     dt = "<u4" if ia["componentType"] == 5125 else "<u2"
                     tris = np.frombuffer(
@@ -900,6 +904,9 @@ def reclamp_pbr_building_glb_to_terrain(bldg_path: pathlib.Path, terrain_glb: pa
             if pi is None:
                 continue
             pa = g["accessors"][pi]
+            if "bufferView" not in pa:
+                # Bỏ qua primitive đã nén Draco (không sửa trực tiếp raw buffer)
+                return (0, 0)
             pbv = g["bufferViews"][pa["bufferView"]]
             poff = bo + pbv.get("byteOffset", 0) + pa.get("byteOffset", 0)
             pos = np.frombuffer(raw, dtype="<f4", count=pa["count"] * 3, offset=poff).reshape(-1, 3).copy()
@@ -909,6 +916,8 @@ def reclamp_pbr_building_glb_to_terrain(bldg_path: pathlib.Path, terrain_glb: pa
             dt = "<u4"
             if "indices" in pr:
                 ia = g["accessors"][pr["indices"]]
+                if "bufferView" not in ia:
+                    return (0, 0)
                 ibv = g["bufferViews"][ia["bufferView"]]
                 ioff = bo + ibv.get("byteOffset", 0) + ia.get("byteOffset", 0)
                 dt = "<u4" if ia["componentType"] == 5125 else "<u2"

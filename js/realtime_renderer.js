@@ -230,8 +230,8 @@
       exposure: 1.07,
       bloomThreshold: 0.62,
       sunShaftStrength: 0.32,
-      waterNightGlow: 0.45,
-      waterReflectColor: '#FFBA75',
+      waterNightGlow: 0.58,
+      waterReflectColor: '#FFB462',
       gradeTint: '#FFECD9',
       gradeContrast: 1.09,
       gradeSaturation: 1.08,
@@ -252,7 +252,7 @@
       bloomThreshold: 0.44,
       sunShaftStrength: 0.10,
       waterNightGlow: 1.0,
-      waterReflectColor: '#FFC66E',
+      waterReflectColor: '#FFBC6B',
       gradeTint: '#E2ECFF',
       gradeContrast: 1.09,
       gradeSaturation: 1.06,
@@ -1078,7 +1078,7 @@
 
       const shared = this.waterSharedUniforms;
       mat.customProgramCacheKey = function () {
-        return 'dalat_realtime_water_v7';
+        return 'dalat_realtime_water_v8';
       };
 
       mat.onBeforeCompile = function (shader) {
@@ -1154,7 +1154,7 @@
               'vec3 wNormal = normalize(vec3(nmSum.x * ripAmp, 1.0, nmSum.y * ripAmp));',
               'float wNdotV = clamp(dot(wNormal, wViewDir), 0.0001, 1.0);',
               'float fresnelBase = clamp(1.0 - wNdotV, 0.0001, 1.0);',
-              'float fresnel = 0.032 + 0.89 * pow(fresnelBase, 4.4);',
+              'float fresnel = 0.036 + 0.90 * pow(fresnelBase, 4.1);',
               'vec3 sDirW = normalize(uWaterSunDir);',
               'float sunElev = clamp(sDirW.y * 1.4, 0.0, 1.0);',
               'float nightMix = clamp(uWaterNightGlow, 0.0, 1.0);',
@@ -1176,11 +1176,12 @@
               'if (uWaterNightGlow > 0.01) {',
               '  float orgSparkle = clamp((nmA.x * nmB.y + nmC.x * 0.4 + 0.35) * 1.35, 0.0, 1.0);',
               '  float ripPath = pow(max(0.0, 0.5 + 0.5 * (nmA.y - nmB.x)), 2.2);',
-              '  float shoreBand = smoothstep(0.04, 0.42, fresnelBase);',
-              '  float nightFade = 1.0 - smoothstep(320.0, 2200.0, wCamDist);',
-              '  float nightMask = uWaterNightGlow * (0.28 + 0.72 * shoreBand) * nightFade;',
-              '  float sparkleGate = mix(0.18, 1.0, nearRipMask);',
-              '  gl_FragColor.rgb += uWaterReflectColor * (0.06 + 0.24 * orgSparkle * ripPath * sparkleGate) * nightMask;',
+              '  float shoreBand = smoothstep(0.03, 0.38, fresnelBase);',
+              '  float nightFade = 1.0 - smoothstep(380.0, 2400.0, wCamDist);',
+              '  float nightMask = uWaterNightGlow * (0.34 + 0.66 * shoreBand) * nightFade;',
+              '  float sparkleGate = mix(0.22, 1.0, nearRipMask);',
+              '  vec3 warm2700 = mix(uWaterReflectColor, vec3(1.0, 0.72, 0.41), 0.45);',
+              '  gl_FragColor.rgb += warm2700 * (0.08 + 0.28 * orgSparkle * ripPath * sparkleGate) * nightMask;',
               '}',
               'gl_FragColor.a = clamp(mix(0.85, 0.98, fresnel), 0.85, 0.98);',
               '#include <tonemapping_fragment>',

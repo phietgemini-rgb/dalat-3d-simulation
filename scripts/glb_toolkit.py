@@ -207,24 +207,42 @@ def validate_glb_file(path: pathlib.Path) -> dict[str, Any]:
     for m in g.get("meshes", []):
         for pr in m.get("primitives", []):
             pi = pr.get("attributes", {}).get("POSITION")
+            draco_ext = (pr.get("extensions") or {}).get("KHR_draco_mesh_compression")
             if pi is not None:
                 pa = accs[pi]
-                pbv = bvs[pa["bufferView"]]
-                poff = pbv.get("byteOffset", 0) + pa.get("byteOffset", 0)
-                stride = pbv.get("byteStride", 12)
-                if stride == 12:
-                    arr = np.frombuffer(bin_bytes, dtype="<f4", count=pa["count"] * 3, offset=poff).reshape(-1, 3)
+                if "bufferView" in pa:
+                    pbv = bvs[pa["bufferView"]]
+                    poff = pbv.get("byteOffset", 0) + pa.get("byteOffset", 0)
+                    stride = pbv.get("byteStride", 12)
+                    if stride == 12:
+                        arr = np.frombuffer(bin_bytes, dtype="<f4", count=pa["count"] * 3, offset=poff).reshape(-1, 3)
+                    else:
+                        raw_sub = np.frombuffer(bin_bytes, dtype=np.uint8, count=pa["count"] * stride, offset=poff).reshape(-1, stride)
+                        arr = np.frombuffer(raw_sub[:, :12].tobytes(), dtype="<f4").reshape(-1, 3)
+                    if not np.all(np.isfinite(arr)):
+                        nan_inf += int(np.sum(~np.isfinite(arr)))
+                    verts += len(arr)
+                    bmin = arr.min(axis=0)
+                    bmax = arr.max(axis=0)
+                    for k in range(3):
+                        mins[k] = min(mins[k], float(bmin[k]))
+                        maxs[k] = max(maxs[k], float(bmax[k]))
+                elif isinstance(draco_ext, dict) and "bufferView" in draco_ext:
+                    dbv_idx = draco_ext["bufferView"]
+                    if not (0 <= dbv_idx < len(bvs)) or bvs[dbv_idx].get("byteLength", 0) <= 0:
+                        raise ValueError(f"KHR_draco_mesh_compression bufferView không hợp lệ trong {path}")
+                    pmin = pa.get("min")
+                    pmax = pa.get("max")
+                    if not (isinstance(pmin, list) and len(pmin) == 3 and isinstance(pmax, list) and len(pmax) == 3):
+                        raise ValueError(f"Accessor POSITION thiếu min/max trong Draco GLB {path}")
+                    if not all(math.isfinite(float(v)) for v in pmin + pmax):
+                        nan_inf += 1
+                    verts += int(pa.get("count", 0))
+                    for k in range(3):
+                        mins[k] = min(mins[k], float(pmin[k]))
+                        maxs[k] = max(maxs[k], float(pmax[k]))
                 else:
-                    raw_sub = np.frombuffer(bin_bytes, dtype=np.uint8, count=pa["count"] * stride, offset=poff).reshape(-1, stride)
-                    arr = np.frombuffer(raw_sub[:, :12].tobytes(), dtype="<f4").reshape(-1, 3)
-                if not np.all(np.isfinite(arr)):
-                    nan_inf += int(np.sum(~np.isfinite(arr)))
-                verts += len(arr)
-                bmin = arr.min(axis=0)
-                bmax = arr.max(axis=0)
-                for k in range(3):
-                    mins[k] = min(mins[k], float(bmin[k]))
-                    maxs[k] = max(maxs[k], float(bmax[k]))
+                    raise ValueError(f"Accessor POSITION thiếu bufferView và không có KHR_draco_mesh_compression trong {path}")
             if "indices" in pr:
                 tris += accs[pr["indices"]]["count"] // 3
             elif pi is not None:

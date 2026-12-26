@@ -360,6 +360,13 @@
       this.scene = scene;
       this.pbrLibrary = pbrLibrary || null;
       this.loader = typeof THREE.GLTFLoader === 'function' ? new THREE.GLTFLoader() : null;
+      if (this.loader && typeof THREE.DRACOLoader === 'function') {
+        const dracoLoader = new THREE.DRACOLoader();
+        dracoLoader.setDecoderPath('./js/vendor/draco/');
+        if (typeof dracoLoader.preload === 'function') dracoLoader.preload();
+        this.loader.setDRACOLoader(dracoLoader);
+        this.dracoLoader = dracoLoader;
+      }
 
       this.layers = {
         terrain: new THREE.Group(),
@@ -2520,6 +2527,31 @@
       }
     }
 
+    _computeLabelPriority(text) {
+      const s = String(text || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd');
+      if (s.includes('ho xuan huong')) return 100;
+      if (s.includes('cho da lat') || s.includes('khu hoa binh')) return 98;
+      if (s.includes('nha tho con ga') || s.includes('chinh toa')) return 96;
+      if (s.includes('quang truong lam vien')) return 95;
+      if (s.includes('ga da lat')) return 94;
+      if (s.includes('dinh bao dai') || s.includes('dinh i') || s.includes('dinh ii') || s.includes('dinh iii')) return 92;
+      if (s.includes('thien vien truc lam')) return 90;
+      if (s.includes('langbiang')) return 88;
+      if (s.includes('thuy ta') || s.includes('cau ong dao')) return 85;
+      if (s.includes('cdsp da lat') || s.includes('su pham')) return 84;
+      if (s.includes('vuon hoa')) return 80;
+      if (s.includes('domaine') || s.includes('mai anh')) return 78;
+      if (s.includes('datanla') || s.includes('prenn') || s.includes('cam ly') || s.includes('thac voi')) return 76;
+      if (s.includes('ho tuyen lam')) return 75;
+      if (s.includes('doi robin') || s.includes('cap treo')) return 72;
+      if (s.includes('buu dien') || s.includes('hanh chinh')) return 68;
+      return s.length <= 20 ? 45 : 40;
+    }
+
     _createLabelSprite(text, x, y, z) {
       let label = String(text || '').replace(/\s+/g, ' ').trim();
       if (label.length > 32) {
@@ -2548,7 +2580,7 @@
       canvas.width = cw;
       canvas.height = ch;
 
-      ctx.fillStyle = 'rgba(11, 22, 44, 0.80)';
+      ctx.fillStyle = 'rgba(11, 22, 44, 0.82)';
       ctx.strokeStyle = 'rgba(52, 211, 153, 0.88)';
       ctx.lineWidth = 2.5;
       ctx.beginPath();
@@ -2581,6 +2613,8 @@
       sprite.scale.set(baseW, baseH, 1);
       sprite.userData = Object.assign(sprite.userData || {}, {
         isDalatLabel: true,
+        labelText: label,
+        labelPriority: this._computeLabelPriority(label),
         baseScaleX: baseW,
         baseScaleY: baseH,
       });
@@ -2589,10 +2623,19 @@
       return sprite;
     }
 
-    update(dt, elapsed, cameraPos) {
+    update(dt, elapsed, cameraPos, cameraObj) {
       this.flushPendingCommits();
       if (this.labelSprites.length > 0 && cameraPos) {
-        const compactScale = typeof window !== 'undefined' && window.innerWidth <= 640 ? 0.75 : 1.0;
+        const cam = cameraObj || (global.dalatEngine && global.dalatEngine.camera) || null;
+        const vw = typeof window !== 'undefined' ? window.innerWidth : 1440;
+        const vh = typeof window !== 'undefined' ? window.innerHeight : 900;
+        const compactScale = vw <= 640 ? 0.75 : 1.0;
+        const canProject = Boolean(cam && cam.isPerspectiveCamera && typeof this._labelWorldPosTmp.project === 'function');
+        const fovTanHalf = canProject ? Math.tan((cam.fov * Math.PI) / 360.0) : 0.445;
+        const projVec = this._labelProjTmp || (this._labelProjTmp = new THREE.Vector3());
+        const candidates = this._labelCandidatesTmp || (this._labelCandidatesTmp = []);
+        candidates.length = 0;
+
         for (let i = 0; i < this.labelSprites.length; i++) {
           const sp = this.labelSprites[i];
           if (!sp) continue;
@@ -2617,12 +2660,72 @@
             sp.visible = false;
             continue;
           }
-          sp.visible = true;
-          if (sp.material) sp.material.opacity = op;
           const distScale = Math.max(0.85, Math.min(1.55, 0.72 + d / 1100.0)) * compactScale;
           const bx = (sp.userData && sp.userData.baseScaleX) || 56;
           const by = (sp.userData && sp.userData.baseScaleY) || 10.5;
-          sp.scale.set(bx * distScale, by * distScale, 1);
+          const sw = bx * distScale;
+          const sh = by * distScale;
+          sp.scale.set(sw, sh, 1);
+          if (sp.material) sp.material.opacity = op;
+
+          if (!canProject) {
+            sp.visible = true;
+            continue;
+          }
+
+          projVec.copy(this._labelWorldPosTmp).project(cam);
+          if (projVec.z < -1.0 || projVec.z > 1.0) {
+            sp.visible = false;
+            continue;
+          }
+          const sx = (projVec.x * 0.5 + 0.5) * vw;
+          const sy = (-projVec.y * 0.5 + 0.5) * vh;
+          const pxPerM = vh / Math.max(0.001, 2.0 * d * fovTanHalf);
+          const bw = sw * pxPerM;
+          const bh = sh * pxPerM;
+          const x0 = sx - bw * 0.5;
+          const x1 = sx + bw * 0.5;
+          const y0 = sy - bh * 0.5;
+          const y1 = sy + bh * 0.5;
+          if (x1 < 0 || x0 > vw || y1 < 0 || y0 > vh) {
+            sp.visible = false;
+            continue;
+          }
+          const prio = (sp.userData && sp.userData.labelPriority) || 40;
+          candidates.push({
+            sp,
+            prio,
+            dist: d,
+            score: prio - (d / 2600.0) * 16.0,
+            x0: x0 - 4,
+            x1: x1 + 4,
+            y0: y0 - 3,
+            y1: y1 + 3,
+          });
+        }
+
+        if (canProject) {
+          // Exact Screen-Space AABB Collision Declutter theo trọng số ưu tiên (v3.2)
+          candidates.sort((a, b) => (b.score !== a.score ? b.score - a.score : a.dist - b.dist));
+          const accepted = this._labelAcceptedTmp || (this._labelAcceptedTmp = []);
+          accepted.length = 0;
+          for (let i = 0; i < candidates.length; i++) {
+            const c = candidates[i];
+            let collides = false;
+            for (let j = 0; j < accepted.length; j++) {
+              const a = accepted[j];
+              if (c.x0 < a.x1 && c.x1 > a.x0 && c.y0 < a.y1 && c.y1 > a.y0) {
+                collides = true;
+                break;
+              }
+            }
+            if (collides) {
+              c.sp.visible = false;
+            } else {
+              c.sp.visible = true;
+              accepted.push(c);
+            }
+          }
         }
       }
       for (const mesh of this.waterMeshes) {

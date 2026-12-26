@@ -1,5 +1,5 @@
-const CACHE_NAME = 'dalat-3d-assets-v30';
-const MAX_ENTRIES = 400;
+const CACHE_NAME = 'dalat-3d-assets-v32';
+const MAX_ENTRIES = 480;
 
 self.addEventListener('install', event => {
   self.skipWaiting();
@@ -16,9 +16,12 @@ self.addEventListener('activate', event => {
 function isCacheableAsset(url) {
   if (url.origin !== self.location.origin) return false;
   const p = url.pathname;
+  if (p.includes('/js/vendor/draco/')) {
+    return /\.(js|wasm)$/i.test(p);
+  }
   if (!p.includes('/assets/')) return false;
   if (p.endsWith('_manifest.json')) return false;
-  return /\.(glb|jpg|jpeg|png|webp|json)$/i.test(p);
+  return /\.(glb|jpg|jpeg|png|webp|json|wasm)$/i.test(p);
 }
 
 async function trimCache(cache) {

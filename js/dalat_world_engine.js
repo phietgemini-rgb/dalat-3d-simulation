@@ -1867,7 +1867,7 @@
         this.streamer.setInteractionPaused(isDraggingNow);
       }
       this._updateFogTransition(dt);
-      this.streamer.update(dt, elapsed, this.camera.position);
+      this.streamer.update(dt, elapsed, this.camera.position, this.camera);
       if (this.trafficStreamer) this.trafficStreamer.update(dt, isRealtimeInteracting);
       if (this.pbrLibrary) this.pbrLibrary.update(dt);
       if (this.ultraHdSatellite) this.ultraHdSatellite.update(this.camera, this.target, dt, isRealtimeInteracting);
